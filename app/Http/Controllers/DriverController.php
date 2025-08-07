@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Driver;
 use App\Http\Requests\StoreDriverRequest;
 use App\Http\Requests\UpdateDriverRequest;
+use App\Http\Resources\DriverResource;
+use App\Http\Resources\DriverCollection;
 
 class DriverController extends Controller
 {
@@ -13,7 +15,7 @@ class DriverController extends Controller
      */
     public function index()
     {
-        return Driver::paginate(10);
+        return new DriverCollection(Driver::paginate(10));
     }
 
     /**
@@ -37,7 +39,7 @@ class DriverController extends Controller
      */
     public function show(Driver $driver)
     {
-        return response()->json($driver);
+        return new DriverResource($driver);
     }
 
     /**

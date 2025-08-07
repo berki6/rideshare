@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\InvoiceCollection;
+use App\Http\Resources\InvoiceResource;
 use App\Models\Invoice;
 use App\Http\Requests\StoreInvoiceRequest;
 use App\Http\Requests\UpdateInvoiceRequest;
@@ -13,7 +15,7 @@ class InvoiceController extends Controller
      */
     public function index()
     {
-        return Invoice::paginate(10);
+        return new InvoiceCollection(Invoice::paginate(10));
     }
 
     /**
@@ -38,7 +40,7 @@ class InvoiceController extends Controller
      */
     public function show(Invoice $invoice)
     {
-        return response()->json($invoice);
+        return new InvoiceResource($invoice);
     }
 
     /**
