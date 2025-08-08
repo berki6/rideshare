@@ -11,7 +11,7 @@ Route::group([], function () {
 // routes/web.php
 
     Route::post('/login', [AuthController::class, 'login'])->name('login');
-    // Route::get('/login', function () {
-    //     return response()->json(['csrf_token' => csrf_token(), 'message' => 'Welcome to the API!']);
-    // });
+    Route::get('/login', function () {
+        return response()->json(['csrf_token' => csrf_token(), 'message' => 'Welcome to the API!']);
+    });
 });

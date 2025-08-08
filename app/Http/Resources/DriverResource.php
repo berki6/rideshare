@@ -22,7 +22,7 @@ class DriverResource extends JsonResource
             'phone' => $this->phone,
             'address'=> $this->address,
             'city'=> $this->city,
-            'streetAddress'=> $this->street_address,
+            'state'=> $this->state,
             'vehicleMake'=> $this->vehicle_make,
             'vehicleModel'=> $this->vehicle_model,
             'vehiclePlate'=> $this->vehicle_plate,

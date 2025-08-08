@@ -24,12 +24,12 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials)) {
             $user = Auth::user();
-            $token = request()->user()->createToken('auth_token')->plainTextToken;
-
+            $expiresAt = now()->addSeconds(3600);
+            $token = request()->user()->createToken('auth_token', ['read:driver', 'read:invoice'], $expiresAt)->plainTextToken;
             return response()->json([
                 'access_token' => $token,
                 'token_type' => 'Bearer',
-                'expires_in' => 3600,
+                'expires_in' => $expiresAt->timestamp - now()->timestamp,
                 'user' => $user,
             ]);
         } else {

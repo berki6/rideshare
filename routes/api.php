@@ -9,8 +9,9 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
+// ->middleware('ability:create:driver')
 Route::group([
-    'middleware' => 'auth:sanctum',
+    'middleware' => ['auth:sanctum', 'abilities:read:driver,read:invoice' ],
     'prefix' => 'v1'
 ], function () {
     Route::apiResource('driver', DriverController::class);

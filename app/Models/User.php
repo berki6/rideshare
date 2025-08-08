@@ -47,6 +47,20 @@ class User extends Authenticatable
         ];
     }
 
+    public function abilities()
+    {
+        return [
+            'create:drivers',
+            'read:drivers',
+            'update:drivers',
+            'delete:drivers',
+            'create:invoices',
+            'read:invoices',
+            'update:invoices',
+            'delete:invoices',
+        ];
+    }
+
     public function driver() {
         $this->hasOne(Driver::class);
     }
