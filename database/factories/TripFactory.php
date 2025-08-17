@@ -25,7 +25,7 @@ class TripFactory extends Factory
             'is_completed' => fake()->boolean(),
             'origin' => fake()->address(),
             'destination' => fake()->address(),
-            'destination_name',
+            'destination_name'=> fake()->city(),
             'driver_location' => fake()->address(),
         ];
     }
