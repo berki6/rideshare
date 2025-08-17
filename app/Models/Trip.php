@@ -1,0 +1,37 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Trip extends Model
+{
+    use HasFactory;
+
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var list<string>
+     */
+    protected $fillable = [
+        'user_id',
+        'driver_id',
+        'is_started',
+        'is_completed',
+        'origin',
+        'destination',
+        'destination_name',
+        'driver_location',
+    ];
+
+    public function driver()
+    {
+        $this->belongsTo(Driver::class);
+    }
+
+    public function user()
+    {
+        $this->belongsTo(User::class);
+    }
+}

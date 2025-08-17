@@ -64,4 +64,9 @@ class User extends Authenticatable
     public function driver() {
         $this->hasOne(Driver::class);
     }
+
+    public function trips()
+    {
+        $this->hasMany(Trip::class);
+    }
 }

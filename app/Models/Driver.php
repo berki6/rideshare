@@ -27,6 +27,10 @@ class Driver extends Model
         $this->belongsTo(User::class);
     }
 
+    public function trips(){
+        $this->hasMany(Trip::class);
+    }
+
     public function invoices()
     {
        return $this->hasMany(Invoice::class);
