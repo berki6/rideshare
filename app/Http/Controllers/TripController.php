@@ -12,7 +12,7 @@ class TripController extends Controller
      */
     public function index()
     {
-        //
+        return Trip::all();
     }
 
     /**
@@ -36,7 +36,7 @@ class TripController extends Controller
      */
     public function show(Trip $trip)
     {
-        //
+        return $trip;
     }
 
     /**
