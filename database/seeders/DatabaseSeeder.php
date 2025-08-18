@@ -19,7 +19,8 @@ class DatabaseSeeder extends Seeder
         //     'name' => 'Test User',
         //     'email' => 'test@example.com',
         // ]);
-        User::factory()->create(['name' => 'berki', 'email' => "berki@gmail.com", 'password' => "12345678"]);
+        // User::factory()->create(['name' => 'berki', 'email' => "berki@gmail.com", 'password' => "12345678"]);
+        User::factory()->create(['name' => 'berki', 'phone_number' => "0912345678"]);
         $this->call(DriverSeeder::class);
         $this->call(InvoiceSeeder::class);
     }
