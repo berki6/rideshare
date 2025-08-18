@@ -20,7 +20,7 @@ class DriverFactory extends Factory
         return [
             'user_id' => User::factory(),
             'licence_number' => 'DL' . fake()->unique()->numerify('####') . 'AA',
-            'phone' => fake()->phoneNumber(),
+            'phone_number' => fake()->phoneNumber(),
             'state' => fake()->state(),
             'city' => fake()->city(),
             'address' => fake()->streetAddress(),
