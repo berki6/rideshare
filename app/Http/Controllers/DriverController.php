@@ -7,6 +7,7 @@ use App\Http\Requests\StoreDriverRequest;
 use App\Http\Requests\UpdateDriverRequest;
 use App\Http\Resources\DriverResource;
 use App\Http\Resources\DriverCollection;
+use Illuminate\Http\Request;
 
 class DriverController extends Controller
 {
@@ -21,10 +22,10 @@ class DriverController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
-    {
-        //
-    }
+    // public function create()
+    // {
+    //     //
+    // }
 
     /**
      * Store a newly created resource in storage.
@@ -37,59 +38,61 @@ class DriverController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Driver $driver)
+    public function show(Request $request)
     {
-        return new DriverResource($driver);
+        $user = $request->user();
+        $user->load('driver', 'driver.user');
+        return new DriverResource($user->driver);
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Driver $driver)
-    {
-        //
-    }
+    // public function edit(Driver $driver)
+    // {
+    //     return new DriverResource($driver);
+    // }
 
     /**
      * Update the specified resource in storage.
      */
     public function update(UpdateDriverRequest $request, Driver $driver)
     {
-        $request->validate([
-            'licence_number' => 'required|string|max:255',
-            'phone_number' => 'required|string|max:15',
-            'address' => 'required|string|max:255',
-            'city' => 'required|string|max:100',
-            'state' => 'required|string|max:100',
-            'vehicle_make' => 'required|string|max:100',
-            'vehicle_model' => 'required|string|max:100',
-            'vehicle_plate' => 'required|string|max:20',
-        ]);
+        // Validation is handled by UpdateDriverRequest, no need to call $request->validate() here
 
-        if(!$request->validated()) {
-            return response()->json(['message' => 'Invalid data.'], 422);
-        }
+        // Ensure the user relationship is loaded
+        $driver->load('user');
 
-        if(!$driver->user) {
+        if (!$driver->user) {
             return response()->json(['message' => 'Driver does not have an associated user.'], 404);
         }
 
-        $user = $request->user();
-        $user->update($request->validated()['name'] ? ['name' => $request->validated()['name']] : []);
-        $user->driver()->updateOrCreate(collect($request->validated())->only([
-            'licence_number',
-            'phone_number',
-            'address',
-            'city',
-            'state',
-            'vehicle_make',
-            'vehicle_model',
-            'vehicle_plate',
-        ])->toArray());
+        $validated = $request->validated();
 
-        $user->load('driver');
+        // Update user name if present
+        if (isset($validated['name'])) {
+            $driver->user->update(['name' => $validated['name']]);
+        }
 
-        return new DriverResource($user);
+        // Update driver details
+        $driver->update(array_filter([
+            'licence_number' => $validated['licence_number'],
+            'phone_number' => $validated['phone_number'] ?? null,
+            'address' => $validated['address'] ?? null,
+            'city' => $validated['city'] ?? null,
+            'state' => $validated['state'] ?? null,
+            'vehicle_make' => $validated['vehicle_make'] ?? null,
+            'vehicle_model' => $validated['vehicle_model'] ?? null,
+            'vehicle_plate' => $validated['vehicle_plate'] ?? null,
+            'status' => $validated['status'],
+        ]));
+
+        // Reload relationships to reflect updated data
+        // $driver->load('user');
+
+        $driver->user->load('driver');
+        // return new DriverResource($driver);
+        return new DriverResource($driver->user);
     }
 
     /**
