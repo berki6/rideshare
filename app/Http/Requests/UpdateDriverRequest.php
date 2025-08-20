@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Auth;
 
 class UpdateDriverRequest extends FormRequest
 {
@@ -11,7 +12,8 @@ class UpdateDriverRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        $driver = $this->route('driver'); // Get the driver from the route
+        return Auth::user()->id === $driver->user_id; // Allow only if the user owns the driver
     }
 
     /**
