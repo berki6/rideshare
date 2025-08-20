@@ -55,7 +55,41 @@ class DriverController extends Controller
      */
     public function update(UpdateDriverRequest $request, Driver $driver)
     {
-        //
+        $request->validate([
+            'licence_number' => 'required|string|max:255',
+            'phone_number' => 'required|string|max:15',
+            'address' => 'required|string|max:255',
+            'city' => 'required|string|max:100',
+            'state' => 'required|string|max:100',
+            'vehicle_make' => 'required|string|max:100',
+            'vehicle_model' => 'required|string|max:100',
+            'vehicle_plate' => 'required|string|max:20',
+        ]);
+
+        if(!$request->validated()) {
+            return response()->json(['message' => 'Invalid data.'], 422);
+        }
+
+        if(!$driver->user) {
+            return response()->json(['message' => 'Driver does not have an associated user.'], 404);
+        }
+
+        $user = $request->user();
+        $user->update($request->validated()['name'] ? ['name' => $request->validated()['name']] : []);
+        $user->driver()->updateOrCreate(collect($request->validated())->only([
+            'licence_number',
+            'phone_number',
+            'address',
+            'city',
+            'state',
+            'vehicle_make',
+            'vehicle_model',
+            'vehicle_plate',
+        ])->toArray());
+
+        $user->load('driver');
+
+        return new DriverResource($user);
     }
 
     /**
