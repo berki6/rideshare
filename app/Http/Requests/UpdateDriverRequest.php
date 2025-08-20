@@ -46,7 +46,15 @@ class UpdateDriverRequest extends FormRequest
     public function messages(): array
     {
         return [
-            //
+            'licence_number.unique' => 'The licence number must be unique.',
+            'status.in' => 'The status must be one of the following: active, inactive, or suspended.',
+            'phone_number.string' => 'The phone number must be a valid string.',
+            'address.string' => 'The address must be a valid string.',
+            'city.string' => 'The city must be a valid string.',
+            'state.string' => 'The state must be a valid string.',
+            'vehicle_make.string' => 'The vehicle make must be a valid string.',
+            'vehicle_model.string' => 'The vehicle model must be a valid string.',
+            'vehicle_plate.string' => 'The vehicle plate must be a valid string.',
         ];
     }
 }
