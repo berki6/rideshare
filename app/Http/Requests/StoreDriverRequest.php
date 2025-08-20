@@ -23,7 +23,32 @@ class StoreDriverRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'licence_number' => 'required|string|unique:drivers,licence_number',
+            'phone_number' => 'required|string',
+            'address' => 'required|string',
+            'city' => 'required|string',
+            'state' => 'required|string',
+            'vehicle_make' => 'required|string',
+            'vehicle_model' => 'required|string',
+            'vehicle_plate' => 'required|string',
+            'status' => 'required|string|in:active,inactive,suspended',
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'licence_number.required' => 'The licence number is required.',
+            'licence_number.unique' => 'The licence number must be unique.',
+            'phone_number.required' => 'The phone number is required.',
+            'address.required' => 'The address is required.',
+            'city.required' => 'The city is required.',
+            'state.required' => 'The state is required.',
+            'vehicle_make.required' => 'The vehicle make is required.',
+            'vehicle_model.required' => 'The vehicle model is required.',
+            'vehicle_plate.required' => 'The vehicle plate is required.',
+            'status.required' => 'The status is required.',
+            'status.in' => 'The status must be one of the following: active, inactive, or suspended.',
         ];
     }
 }
