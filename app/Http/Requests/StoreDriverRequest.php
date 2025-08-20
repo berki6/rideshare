@@ -51,4 +51,14 @@ class StoreDriverRequest extends FormRequest
             'status.in' => 'The status must be one of the following: active, inactive, or suspended.',
         ];
     }
+
+    /**
+     * Optionally stop on first validation failure.
+     */
+    // protected $stopOnFirstFailure = true;
+
+    /**
+     * Optionally customize redirect location on validation failure.
+     */
+    // protected $redirect = '/drivers/create';
 }
