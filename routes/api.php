@@ -9,8 +9,8 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
     Route::get('/user', function (Request $request) {
         return $request->user();
     });
-    Route::apiResource('driver', DriverController::class);
-    Route::apiResource('invoice', InvoiceController::class);
+    Route::apiResource('driver', DriverController::class)->except(['edit', 'create']);
+    Route::apiResource('invoice', InvoiceController::class)->except(['edit', 'create']);
 });
 
 // ->middleware('ability:create:driver')
@@ -19,6 +19,8 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
 //     'prefix' => 'v1'
 // ], function () {
 //     Route::apiResource('driver', DriverController::class);
+//     Route::apiResource('driver', DriverController::class)->except(['destroy']);
+//     Route::apiResource('driver', DriverController::class)->only(['index', 'show']);
 //     Route::apiResource('invoice', InvoiceController::class);
 // });
 
