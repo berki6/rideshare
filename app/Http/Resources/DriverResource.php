@@ -14,19 +14,27 @@ class DriverResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        // return parent::toArray($request);
         return [
             'id' => $this->id,
             'userId' => $this->user_id,
-            'licenceNumber'=> $this->licence_number,
-            'phoneNumber' => $this->phone_number,
-            'address'=> $this->address,
-            'city'=> $this->city,
-            'state'=> $this->state,
-            'vehicleMake'=> $this->vehicle_make,
-            'vehicleModel'=> $this->vehicle_model,
-            'vehiclePlate'=> $this->vehicle_plate,
-            'status' => $this->status
+            'licenceNumber' => $this->licence_number,
+            'phoneNumber' => $this->user->phone_number,
+            'address' => $this->address,
+            'city' => $this->city,
+            'state' => $this->state,
+            'vehicleMake' => $this->vehicle_make,
+            'vehicleModel' => $this->vehicle_model,
+            'vehiclePlate' => $this->vehicle_plate,
+            'status' => $this->status,
+
+            // Include related user data if needed
+            'user' => $this->whenLoaded('user', function () {
+                return [
+                    'id' => $this->user->id,
+                    'name' => $this->user->name,
+                    'phone_number' => $this->user->phone_number,
+                ];
+            }),
         ];
     }
 }
