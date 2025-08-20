@@ -27,11 +27,11 @@ class Trip extends Model
 
     public function driver()
     {
-        $this->belongsTo(Driver::class);
+        return $this->belongsTo(Driver::class);
     }
 
     public function user()
     {
-        $this->belongsTo(User::class);
+        return $this->belongsTo(User::class);
     }
 }
