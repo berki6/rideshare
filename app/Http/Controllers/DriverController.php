@@ -96,19 +96,18 @@ class DriverController extends Controller
 
         // Update driver details
         $driver->update(array_filter([
-            'licence_number' => $validated['licence_number'],
-            'phone_number' => $validated['phone_number'] ?? null,
+            'licence_number' => $validated['licence_number'] ?? null,
             'address' => $validated['address'] ?? null,
             'city' => $validated['city'] ?? null,
             'state' => $validated['state'] ?? null,
             'vehicle_make' => $validated['vehicle_make'] ?? null,
             'vehicle_model' => $validated['vehicle_model'] ?? null,
             'vehicle_plate' => $validated['vehicle_plate'] ?? null,
-            'status' => $validated['status'],
+            'status' => $validated['status'] ?? null,
         ]));
 
-        // Reload relationships to reflect updated data
-        // $driver->load('user');
+         // Reload the model and relationships to reflect updated data
+        $driver->refresh()->load('user');
 
         $driver->user->load('driver');
         // return new DriverResource($driver);
