@@ -103,9 +103,7 @@ class StoreDriverRequest extends FormRequest
     {
         return [
             'licence_number.required' => 'The licence number is required.',
-            'licence_number.unique' => 'The licence number must be unique.',
-            'phone_number.required' => 'The phone number is required.',
-            'address.required' => 'The address is required.',
+            'licence_number.unique' => 'The licence number must be unique.',            'address.required' => 'The address is required.',
             'city.required' => 'The city is required.',
             'state.required' => 'The state is required.',
             'vehicle_make.required' => 'The vehicle make is required.',
