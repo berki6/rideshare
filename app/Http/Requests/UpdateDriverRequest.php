@@ -30,6 +30,7 @@ class UpdateDriverRequest extends FormRequest
         EnvLogger::debug('All input data', $this->all());
 
         return [
+            'name' => 'sometimes|string|nullable',
             'licence_number' => "sometimes|string|unique:drivers,licence_number,{$driverId}",
             'phone_number' => 'sometimes|string|nullable',
             'address' => 'sometimes|string|nullable',
