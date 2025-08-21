@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
+use App\Support\EnvLogger;
 
 class StoreDriverRequest extends FormRequest
 {
@@ -24,7 +25,6 @@ class StoreDriverRequest extends FormRequest
     {
         return [
             'licence_number' => 'required|string|unique:drivers,licence_number',
-            'phone_number' => 'required|string',
             'address' => 'required|string',
             'city' => 'required|string',
             'state' => 'required|string',
