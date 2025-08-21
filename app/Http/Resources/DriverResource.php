@@ -18,7 +18,7 @@ class DriverResource extends JsonResource
             'id' => $this->id,
             'userId' => $this->user_id,
             'licenceNumber' => $this->licence_number,
-            'phoneNumber' => $this->user->phone_number,
+            'phoneNumber' => $this->user ? $this->user->phone_number : null, // Safely access phone_number
             'address' => $this->address,
             'city' => $this->city,
             'state' => $this->state,
