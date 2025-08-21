@@ -22,16 +22,18 @@ class Driver extends Model
         'status'
     ];
 
-    public function user(){
+    public function user()
+    {
         return $this->belongsTo(User::class);
     }
 
-    public function trips(){
+    public function trips()
+    {
         return $this->hasMany(Trip::class);
     }
 
     public function invoices()
     {
-       return $this->hasMany(Invoice::class);
+        return $this->hasMany(Invoice::class);
     }
 }
