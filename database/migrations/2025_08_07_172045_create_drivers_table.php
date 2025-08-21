@@ -15,7 +15,8 @@ return new class extends Migration
             $table->id();
             $table->foreignIdFor(App\Models\User::class)->constrained()->cascadeOnDelete();
             $table->string('licence_number')->unique();
-            $table->string('phone_number')->nullable();
+            // Remove this line, as phone_number should be stored on the users table, not drivers
+            // $table->string('phone_number')->nullable();
             $table->string('address')->nullable();
             $table->string('city')->nullable();
             $table->string('state')->nullable();
