@@ -109,9 +109,8 @@ class DriverController extends Controller
          // Reload the model and relationships to reflect updated data
         $driver->refresh()->load('user');
 
-        $driver->user->load('driver');
-        // return new DriverResource($driver);
-        return new DriverResource($driver->user);
+        // Return the updated Driver resource (previously returned the User)
+        return new DriverResource($driver);
     }
 
     /**
