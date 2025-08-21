@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
+use App\Support\EnvLogger;
 
 class UpdateDriverRequest extends FormRequest
 {
@@ -24,6 +25,9 @@ class UpdateDriverRequest extends FormRequest
     public function rules(): array
     {
         $driverId = $this->route('driver')->id; // Get the current driver's ID
+
+        // Log all input data in non-production environments only
+        EnvLogger::debug('All input data', $this->all());
 
         return [
             'licence_number' => "sometimes|string|unique:drivers,licence_number,{$driverId}",
