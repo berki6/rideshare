@@ -8,6 +8,8 @@ use App\Http\Requests\UpdateDriverRequest;
 use App\Http\Resources\DriverResource;
 use App\Http\Resources\DriverCollection;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class DriverController extends Controller
 {
@@ -32,7 +34,25 @@ class DriverController extends Controller
      */
     public function store(StoreDriverRequest $request)
     {
-        //
+        $validated = $request->validated();
+
+        // Create driver for the authenticated user. Filter out null values.
+        $driver = Driver::create(array_filter([
+            'user_id' => Auth::id(),
+            'licence_number' => $validated['licence_number'] ?? null,
+            'address' => $validated['address'] ?? null,
+            'city' => $validated['city'] ?? null,
+            'state' => $validated['state'] ?? null,
+            'vehicle_make' => $validated['vehicle_make'] ?? null,
+            'vehicle_model' => $validated['vehicle_model'] ?? null,
+            'vehicle_plate' => $validated['vehicle_plate'] ?? null,
+            'status' => $validated['status'] ?? null,
+        ]));
+
+        // Reload relationships and return created resource
+        $driver->refresh()->load('user');
+
+        return (new DriverResource($driver))->response()->setStatusCode(201);
     }
 
     /**
