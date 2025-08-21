@@ -35,6 +35,70 @@ class StoreDriverRequest extends FormRequest
         ];
     }
 
+    /**
+     * Prepare the data for validation.
+     * Normalize incoming JSON payloads that may use a `data` wrapper or camelCase keys.
+     */
+    protected function prepareForValidation(): void
+    {
+        // Try to capture raw body first (handles piped input)
+        $raw = null;
+        try {
+            $raw = $this->getContent();
+            EnvLogger::debug('Raw request content captured for store');
+        } catch (\Throwable $e) {
+            // ignore in environments where getContent may not be available
+        }
+
+        $payload = [];
+        if (!empty($raw)) {
+            $decoded = json_decode($raw, true);
+            if (is_array($decoded) && !empty($decoded)) {
+                $payload = $decoded;
+            }
+        }
+
+        // Fallback to json() and all()
+        if (empty($payload)) {
+            $payload = $this->json()->all() ?: $this->all();
+        }
+
+        // unwrap `data` wrapper
+        if (isset($payload['data']) && is_array($payload['data'])) {
+            $payload = $payload['data'];
+        }
+
+        // map common camelCase to snake_case
+        $map = [
+            'licenceNumber' => 'licence_number',
+            'vehicleMake' => 'vehicle_make',
+            'vehicleModel' => 'vehicle_model',
+            'vehiclePlate' => 'vehicle_plate',
+        ];
+
+        $normalized = [];
+        foreach ($payload as $key => $value) {
+            if (isset($map[$key])) {
+                $normalized[$map[$key]] = $value;
+            } else {
+                $normalized[$key] = $value;
+            }
+        }
+
+        if (!empty($normalized)) {
+            $this->merge($normalized);
+            EnvLogger::debug('Merged normalized input for StoreDriverRequest', $normalized);
+        }
+    }
+
+    public function validated($key = null, $default = null)
+    {
+        $validated = parent::validated($key, $default);
+        EnvLogger::debug('StoreDriverRequest validated fields', $validated);
+
+        return $validated;
+    }
+
     public function messages(): array
     {
         return [
