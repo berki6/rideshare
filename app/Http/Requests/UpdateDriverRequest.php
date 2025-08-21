@@ -32,7 +32,6 @@ class UpdateDriverRequest extends FormRequest
         return [
             'name' => 'sometimes|string|nullable',
             'licence_number' => "sometimes|string|unique:drivers,licence_number,{$driverId}",
-            'phone_number' => 'sometimes|string|nullable',
             'address' => 'sometimes|string|nullable',
             'city' => 'sometimes|string|nullable',
             'state' => 'sometimes|string|nullable',
