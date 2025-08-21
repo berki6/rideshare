@@ -15,7 +15,7 @@ class Driver extends Model
         'licence_number',
         'address',
         'city',
-        'street_address',
+        'state',
         'vehicle_make',
         'vehicle_model',
         'vehicle_plate',
