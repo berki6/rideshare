@@ -58,7 +58,8 @@ class DriverPolicy
      */
     public function restore(User $user, Driver $driver): bool
     {
-        return false;
+        // Allow restore for owner or admin
+        return $user->id === $driver->user_id || ($user->is_admin ?? false);
     }
 
     /**
