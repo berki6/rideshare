@@ -13,6 +13,7 @@ class DriverPolicy
      */
     public function viewAny(User $user): bool
     {
+        // Default to false - restrict listing unless explicitly allowed
         return false;
     }
 
