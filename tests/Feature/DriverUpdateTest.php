@@ -50,3 +50,26 @@ it('updates driver with camelCase data wrapper', function () {
 
     $this->assertDatabaseHas('drivers', ['id' => $this->driver->id, 'licence_number' => 'TEST456']);
 });
+
+it('soft-deletes and restores a driver by owner', function () {
+    $token = $this->user->createToken('test')->plainTextToken;
+
+    // Delete
+    $response = $this->withHeaders([
+        'Authorization' => "Bearer {$token}",
+        'Accept' => 'application/json',
+    ])->deleteJson("/api/driver/{$this->driver->id}");
+
+    $response->assertStatus(204);
+
+    $this->assertSoftDeleted('drivers', ['id' => $this->driver->id]);
+
+    // Restore - route not present yet, implement via controller action if desired
+    $restoreResponse = $this->withHeaders([
+        'Authorization' => "Bearer {$token}",
+        'Accept' => 'application/json',
+    ])->postJson("/api/driver/{$this->driver->id}/restore");
+
+    $restoreResponse->assertStatus(200);
+    $this->assertDatabaseHas('drivers', ['id' => $this->driver->id, 'deleted_at' => null]);
+});
