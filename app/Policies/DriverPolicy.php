@@ -31,7 +31,8 @@ class DriverPolicy
      */
     public function create(User $user): bool
     {
-        return false;
+        // Any authenticated user may create a driver for themselves
+        return true;
     }
 
     /**
