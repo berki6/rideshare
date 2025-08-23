@@ -49,7 +49,8 @@ class DriverPolicy
      */
     public function delete(User $user, Driver $driver): bool
     {
-        return false;
+        // Allow deletion for owner or admin
+        return $user->id === $driver->user_id || ($user->is_admin ?? false);
     }
 
     /**
