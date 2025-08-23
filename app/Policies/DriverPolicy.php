@@ -67,6 +67,7 @@ class DriverPolicy
      */
     public function forceDelete(User $user, Driver $driver): bool
     {
-        return false;
+        // Force delete should be limited to admins only
+        return ($user->is_admin ?? false);
     }
 }
