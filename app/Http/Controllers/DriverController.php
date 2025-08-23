@@ -9,7 +9,7 @@ use App\Http\Resources\DriverResource;
 use App\Http\Resources\DriverCollection;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Gate;
 
 class DriverController extends Controller
 {
@@ -106,7 +106,7 @@ class DriverController extends Controller
             'status' => $validated['status'] ?? null,
         ]));
 
-         // Reload the model and relationships to reflect updated data
+        // Reload the model and relationships to reflect updated data
         $driver->refresh()->load('user');
 
         // Return the updated Driver resource (previously returned the User)
@@ -118,6 +118,49 @@ class DriverController extends Controller
      */
     public function destroy(Driver $driver)
     {
-        //
+        // Authorize the action using the DriverPolicy
+        Gate::authorize('delete', $driver);
+
+        try {
+            $driver->delete();
+        } catch (\Throwable $e) {
+            return response()->json([
+                'message' => 'Failed to delete driver.',
+            ], 500);
+        }
+
+        // Successful deletion - return 204 No Content
+        return response()->noContent();
+    }
+
+    /**
+     * Restore a soft-deleted driver.
+     */
+    public function restore($id)
+    {
+        // Find the driver with trashed models included
+        $driver = Driver::withTrashed()->findOrFail($id);
+
+        // Use the sanctum guard to ensure token-based auth is respected in API calls/tests
+        $user = auth('sanctum')->user();
+
+        // Ensure requester is owner or admin
+        if (!($user && ($user->id === $driver->user_id || ($user->is_admin ?? false)))) {
+            return response()->json(['message' => 'Forbidden'], 403);
+        }
+
+        if (!$driver->trashed()) {
+            return response()->json(['message' => 'Driver is not deleted.'], 400);
+        }
+
+        try {
+            $driver->restore();
+        } catch (\Throwable $e) {
+            return response()->json(['message' => 'Failed to restore driver.'], 500);
+        }
+
+        $driver->refresh()->load('user');
+
+        return new DriverResource($driver);
     }
 }
