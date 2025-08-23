@@ -22,7 +22,8 @@ class DriverPolicy
      */
     public function view(User $user, Driver $driver): bool
     {
-        return false;
+        // Owners and admins can view
+        return $user->id === $driver->user_id || ($user->is_admin ?? false);
     }
 
     /**
