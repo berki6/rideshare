@@ -64,7 +64,7 @@ it('soft-deletes and restores a driver by owner', function () {
 
     $this->assertSoftDeleted('drivers', ['id' => $this->driver->id]);
 
-    // Restore - route not present yet, implement via controller action if desired
+
     $restoreResponse = $this->withHeaders([
         'Authorization' => "Bearer {$token}",
         'Accept' => 'application/json',
