@@ -40,7 +40,8 @@ class DriverPolicy
      */
     public function update(User $user, Driver $driver): bool
     {
-        return false;
+        // Owners and admins can update
+        return $user->id === $driver->user_id || ($user->is_admin ?? false);
     }
 
     /**
