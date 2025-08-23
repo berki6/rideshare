@@ -25,6 +25,7 @@ return new class extends Migration
             $table->string('vehicle_plate')->nullable();
             $table->enum('status', ['active', 'inactive', 'suspended'])->default('active');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
