@@ -20,7 +20,7 @@ class Driver extends Model
         'vehicle_make',
         'vehicle_model',
         'vehicle_plate',
-        'status'
+        'status',
     ];
 
     protected $casts = [

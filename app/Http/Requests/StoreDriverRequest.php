@@ -2,12 +2,12 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Foundation\Http\FormRequest;
 use App\Support\EnvLogger;
-use Illuminate\Http\Exceptions\HttpResponseException;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Contracts\Validation\Validator;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class StoreDriverRequest extends FormRequest
 {
@@ -54,9 +54,9 @@ class StoreDriverRequest extends FormRequest
         }
 
         $payload = [];
-        if (!empty($raw)) {
+        if (! empty($raw)) {
             $decoded = json_decode($raw, true);
-            if (is_array($decoded) && !empty($decoded)) {
+            if (is_array($decoded) && ! empty($decoded)) {
                 $payload = $decoded;
             }
         }
@@ -88,7 +88,7 @@ class StoreDriverRequest extends FormRequest
             }
         }
 
-        if (!empty($normalized)) {
+        if (! empty($normalized)) {
             $this->merge($normalized);
             try {
                 EnvLogger::debug('Merged normalized input for StoreDriverRequest', $normalized);

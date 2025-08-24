@@ -19,14 +19,14 @@ class DriverFactory extends Factory
     {
         return [
             'user_id' => User::factory(),
-            'licence_number' => 'DL' . fake()->unique()->numerify('####') . 'AA',
+            'licence_number' => 'DL'.fake()->unique()->numerify('####').'AA',
             'state' => fake()->state(),
             'city' => fake()->city(),
             'address' => fake()->streetAddress(),
             'vehicle_make' => fake()->company(),
             'vehicle_model' => fake()->word(),
             'vehicle_plate' => strtoupper(fake()->bothify('########')),
-            'status' => fake()->randomElement(['active', 'inactive', 'suspended'])
+            'status' => fake()->randomElement(['active', 'inactive', 'suspended']),
         ];
     }
 }

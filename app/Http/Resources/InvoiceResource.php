@@ -21,7 +21,7 @@ class InvoiceResource extends JsonResource
             'amount' => $this->amount,
             'dueDate' => $this->due_date,
             'status' => $this->status,
-            'paidAt' => $this->paid_at
+            'paidAt' => $this->paid_at,
         ];
     }
 }

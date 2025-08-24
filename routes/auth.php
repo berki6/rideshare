@@ -6,9 +6,9 @@ use Illuminate\Support\Facades\Route;
 // ['auth:sanctum']
 Route::group([], function () {
     //  Route::get('/login', function(){
-//     return response()->json(['message' => 'Welcome to the API!']);
-//  })->name('login');
-// routes/web.php
+    //     return response()->json(['message' => 'Welcome to the API!']);
+    //  })->name('login');
+    // routes/web.php
 
     Route::post('/login', [AuthController::class, 'login']);
     Route::post('/login/verify', [AuthController::class, 'verify']);

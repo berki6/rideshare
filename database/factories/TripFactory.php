@@ -20,18 +20,18 @@ class TripFactory extends Factory
     {
         // helper to create a "lat,lng" coordinate string
         $coord = function () {
-            return fake()->latitude() . ',' . fake()->longitude();
+            return fake()->latitude().','.fake()->longitude();
         };
 
         return [
-            'user_id'          => User::factory(),
-            'driver_id'        => Driver::factory(),
-            'is_started'       => fake()->boolean(),
-            'is_completed'     => fake()->boolean(),
-            'origin'           => $coord(),
-            'destination'      => $coord(),
+            'user_id' => User::factory(),
+            'driver_id' => Driver::factory(),
+            'is_started' => fake()->boolean(),
+            'is_completed' => fake()->boolean(),
+            'origin' => $coord(),
+            'destination' => $coord(),
             'destination_name' => fake()->city(),
-            'driver_location'  => $coord(),
+            'driver_location' => $coord(),
         ];
     }
 }

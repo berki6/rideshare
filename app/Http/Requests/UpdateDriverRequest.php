@@ -2,9 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Support\EnvLogger;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
-use App\Support\EnvLogger;
 
 class UpdateDriverRequest extends FormRequest
 {
@@ -14,6 +14,7 @@ class UpdateDriverRequest extends FormRequest
     public function authorize(): bool
     {
         $driver = $this->route('driver'); // Get the driver from the route
+
         return Auth::user()->id === $driver->user_id; // Allow only if the user owns the driver
     }
 
@@ -70,16 +71,16 @@ class UpdateDriverRequest extends FormRequest
         try {
             $raw = $this->getContent();
             // Raw content captured for local/testing debugging only
-            EnvLogger::debug('Raw request content: ' . $raw);
+            EnvLogger::debug('Raw request content: '.$raw);
         } catch (\Throwable $e) {
             // ignore if getContent fails in some environments
         }
 
         // Try decoding raw JSON body first (handles piped input in PowerShell)
         $payload = [];
-        if (!empty($raw)) {
+        if (! empty($raw)) {
             $decoded = json_decode($raw, true);
-            if (is_array($decoded) && !empty($decoded)) {
+            if (is_array($decoded) && ! empty($decoded)) {
                 $payload = $decoded;
             }
         }
@@ -112,7 +113,7 @@ class UpdateDriverRequest extends FormRequest
         }
 
         // Merge normalized input back into the request so validation sees the correct keys
-        if (!empty($normalized)) {
+        if (! empty($normalized)) {
             $this->merge($normalized);
             // keep merge debug-level only in local/testing
             EnvLogger::debug('Merged normalized input for validation', $normalized);

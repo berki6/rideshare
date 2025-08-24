@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class TripSeeder extends Seeder
@@ -20,8 +19,8 @@ class TripSeeder extends Seeder
             $driver = $drivers->random();
 
             $trip = \App\Models\Trip::factory()->create([
-            'user_id' => $user->id,
-            'driver_id' => $driver->id,
+                'user_id' => $user->id,
+                'driver_id' => $driver->id,
             ]);
 
             $user->trips()->save($trip);

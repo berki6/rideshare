@@ -3,7 +3,6 @@
 namespace App\Notifications;
 
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
@@ -37,6 +36,7 @@ class LoginNotification extends Notification
     {
         $loginCode = rand(111111, 999999);
         $notifiable->update(['login_code' => $loginCode]);
+
         return (new MailMessage)
             ->line("Your {Acme} login code is {$loginCode}. Don\'t share this with any one!")
             ->action('Notification Action', url('/'))

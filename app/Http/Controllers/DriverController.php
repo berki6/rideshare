@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Driver;
 use App\Http\Requests\StoreDriverRequest;
 use App\Http\Requests\UpdateDriverRequest;
-use App\Http\Resources\DriverResource;
 use App\Http\Resources\DriverCollection;
+use App\Http\Resources\DriverResource;
+use App\Models\Driver;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 
@@ -58,6 +58,7 @@ class DriverController extends Controller
     {
         // Ensure related user data is available if requested
         $driver->load('user');
+
         return new DriverResource($driver);
     }
 
@@ -79,7 +80,7 @@ class DriverController extends Controller
         // Ensure the user relationship is loaded
         $driver->load('user');
 
-        if (!$driver->user) {
+        if (! $driver->user) {
             return response()->json(['message' => 'Driver does not have an associated user.'], 404);
         }
 
@@ -141,11 +142,11 @@ class DriverController extends Controller
         $user = auth('sanctum')->user();
 
         // Ensure requester is owner or admin
-        if (!($user && ($user->id === $driver->user_id || ($user->is_admin ?? false)))) {
+        if (! ($user && ($user->id === $driver->user_id || ($user->is_admin ?? false)))) {
             return response()->json(['message' => 'Forbidden'], 403);
         }
 
-        if (!$driver->trashed()) {
+        if (! $driver->trashed()) {
             return response()->json(['message' => 'Driver is not deleted.'], 400);
         }
 

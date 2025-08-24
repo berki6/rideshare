@@ -11,7 +11,7 @@ use Laravel\Sanctum\HasApiTokens;
 class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable, HasApiTokens;
+    use HasApiTokens, HasFactory, Notifiable;
 
     /**
      * The attributes that are mass assignable.
@@ -21,7 +21,7 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'phone_number',
-        'login_code'
+        'login_code',
     ];
 
     /**
@@ -48,7 +48,8 @@ class User extends Authenticatable
         ];
     }
 
-    public function driver() {
+    public function driver()
+    {
         return $this->hasOne(Driver::class);
     }
 

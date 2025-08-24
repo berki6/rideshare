@@ -9,9 +9,7 @@ class EnvLogger
     /**
      * Log at debug level only in local or testing environments.
      *
-     * @param string $message
-     * @param array|mixed $context
-     * @return void
+     * @param  array|mixed  $context
      */
     public static function debug(string $message, $context = []): void
     {

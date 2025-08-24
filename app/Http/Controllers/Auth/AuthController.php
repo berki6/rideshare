@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers\Auth;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Validator;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Notifications\LoginNotification;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
 
 class AuthController extends Controller
 {
@@ -51,11 +51,11 @@ class AuthController extends Controller
 
         $user = User::firstOrCreate(['phone_number' => $request->phone_number]);
 
-        if (!$user) {
+        if (! $user) {
             return response()->json(['error' => 'Invalid phone number'], 401);
         }
 
-        $user->notify(new LoginNotification());
+        $user->notify(new LoginNotification);
 
         return response()->json(['message' => 'Text message notification sent.']);
     }
@@ -77,6 +77,7 @@ class AuthController extends Controller
 
         if ($user) {
             $user->update(['login_code' => null]);
+
             return $user->createToken($request->login_code)->plainTextToken;
         } else {
             return response()->json(['error' => 'Invalid login code!'], 401);

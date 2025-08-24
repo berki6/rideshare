@@ -41,6 +41,7 @@ class TripController extends Controller
     {
         // route-model-bound $trip — load the relations before passing to the Resource
         $trip->loadMissing(['driver.user', 'user']);
+
         return new TripResource($trip);
     }
 

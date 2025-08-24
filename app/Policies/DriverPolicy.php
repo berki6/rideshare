@@ -4,7 +4,6 @@ namespace App\Policies;
 
 use App\Models\Driver;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
 
 class DriverPolicy
 {
@@ -68,6 +67,6 @@ class DriverPolicy
     public function forceDelete(User $user, Driver $driver): bool
     {
         // Force delete should be limited to admins only
-        return ($user->is_admin ?? false);
+        return $user->is_admin ?? false;
     }
 }

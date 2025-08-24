@@ -8,7 +8,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::group(['middleware' => 'auth:sanctum'], function () {
     Route::get('/user', function (Request $request) {
-        return $request->user(); });
+        return $request->user();
+    });
     Route::apiResource('driver', DriverController::class)->except(['edit', 'create']);
     Route::post('driver/{driver}/restore', [DriverController::class, 'restore']);
     Route::delete('driver/{driver}/force', [DriverController::class, 'forceDelete']);
@@ -27,4 +28,4 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
 //     Route::apiResource('invoice', InvoiceController::class);
 // });
 
-require __DIR__ . '/auth.php';
+require __DIR__.'/auth.php';

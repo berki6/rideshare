@@ -64,7 +64,6 @@ it('soft-deletes and restores a driver by owner', function () {
 
     $this->assertSoftDeleted('drivers', ['id' => $this->driver->id]);
 
-
     $restoreResponse = $this->withHeaders([
         'Authorization' => "Bearer {$token}",
         'Accept' => 'application/json',
