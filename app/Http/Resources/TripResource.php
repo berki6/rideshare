@@ -14,6 +14,17 @@ class TripResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return parent::toArray($request);
+        return [
+            'driverId' => $this->driver_id,
+            'driver' => new DriverResource($this->whenLoaded('driver')),
+            'userId' => $this->user_id,
+            'user' => new UserResource($this->whenLoaded('user')),
+            'isStarted' => $this->is_started,
+            'isCompleted' => $this->is_completed,
+            'origin' => $this->origin,
+            'destination' => $this->destination,
+            'destinationName' => $this->destination_name,
+            'driverLocation' => $this->driver_location,
+        ];
     }
 }
