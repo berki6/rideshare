@@ -10,6 +10,7 @@ use App\Http\Resources\DriverCollection;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Log;
 
 class DriverController extends Controller
 {
@@ -34,25 +35,22 @@ class DriverController extends Controller
      */
     public function store(StoreDriverRequest $request)
     {
-        $validated = $request->validated();
+        Log::info('STORE request headers', $request->header());
+        Log::info('STORE raw body', [$request->getContent()]);
 
-        // Create driver for the authenticated user. Filter out null values.
-        $driver = Driver::create(array_filter([
-            'user_id' => Auth::id(),
-            'licence_number' => $validated['licence_number'] ?? null,
-            'address' => $validated['address'] ?? null,
-            'city' => $validated['city'] ?? null,
-            'state' => $validated['state'] ?? null,
-            'vehicle_make' => $validated['vehicle_make'] ?? null,
-            'vehicle_model' => $validated['vehicle_model'] ?? null,
-            'vehicle_plate' => $validated['vehicle_plate'] ?? null,
-            'status' => $validated['status'] ?? null,
-        ]));
+        $authUser = Auth::user();
 
-        // Reload relationships and return created resource
-        $driver->refresh()->load('user');
+        // Create driver (attach to authenticated user)
+        $driverData = $request->validated();
+        $driverData['user_id'] = $authUser->id;
 
-        return (new DriverResource($driver))->response()->setStatusCode(201);
+        $driver = Driver::create($driverData);
+
+        Log::info('STORE created driver', ['id' => $driver->id, 'user_id' => $driver->user_id]);
+
+        return (new DriverResource($driver))
+            ->response()
+            ->setStatusCode(201);
     }
 
     /**
