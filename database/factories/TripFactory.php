@@ -24,14 +24,14 @@ class TripFactory extends Factory
         };
 
         return [
-            'user_id' => User::factory(),
-            'driver_id' => Driver::factory(),
-            'is_started' => fake()->boolean(),
-            'is_completed' => fake()->boolean(),
-            'origin' => fake()->address(),
-            'destination' => fake()->address(),
-            'destination_name'=> fake()->city(),
-            'driver_location' => fake()->address(),
+            'user_id'          => User::factory(),
+            'driver_id'        => Driver::factory(),
+            'is_started'       => fake()->boolean(),
+            'is_completed'     => fake()->boolean(),
+            'origin'           => $coord(),
+            'destination'      => $coord(),
+            'destination_name' => fake()->city(),
+            'driver_location'  => $coord(),
         ];
     }
 }
