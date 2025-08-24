@@ -62,9 +62,15 @@ class TripController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Trip $trip)
+    public function update(UpdateTripRequest $request, Trip $trip)
     {
-        //
+        // validated() is provided by the FormRequest and includes prepareForValidation normalization
+        $trip->update($request->validated());
+
+        // refresh model and ensure relations are loaded for the resource
+        $trip->refresh()->loadMissing(['driver.user', 'user']);
+
+        return new TripResource($trip);
     }
 
     /**
