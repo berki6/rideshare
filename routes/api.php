@@ -11,6 +11,7 @@ Route::group(['middleware' => 'auth:sanctum'], function () {
         return $request->user(); });
     Route::apiResource('driver', DriverController::class)->except(['edit', 'create']);
     Route::post('driver/{driver}/restore', [DriverController::class, 'restore']);
+    Route::delete('driver/{driver}/force', [DriverController::class, 'forceDelete']);
     Route::apiResource('invoice', InvoiceController::class)->except(['edit', 'create']);
     Route::apiResource('trip', TripController::class)->except(['edit', 'create']);
 });
