@@ -12,7 +12,8 @@ class TripController extends Controller
      */
     public function index()
     {
-        return Trip::all();
+        // eager-load driver.user (nested) and user to populate DriverResource->user and UserResource
+        return new TripCollection(Trip::with(['driver.user', 'user'])->paginate(10));
     }
 
     // /**
