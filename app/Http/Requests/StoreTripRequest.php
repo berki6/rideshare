@@ -2,7 +2,13 @@
 
 namespace App\Http\Requests;
 
+use App\Support\EnvLogger;
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Http\Exceptions\HttpResponseException;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use App\Models\Driver;
 
 class StoreTripRequest extends FormRequest
 {
@@ -11,7 +17,7 @@ class StoreTripRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return Auth::check(); // Allow only authenticated users
     }
 
     /**
