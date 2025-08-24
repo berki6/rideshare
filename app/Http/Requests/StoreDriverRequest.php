@@ -3,8 +3,11 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Support\Facades\Auth;
 use App\Support\EnvLogger;
+use Illuminate\Http\Exceptions\HttpResponseException;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Contracts\Validation\Validator;
+use Illuminate\Support\Facades\Auth;
 
 class StoreDriverRequest extends FormRequest
 {
@@ -47,7 +50,7 @@ class StoreDriverRequest extends FormRequest
             $raw = $this->getContent();
             EnvLogger::debug('Raw request content captured for store');
         } catch (\Throwable $e) {
-            // ignore in environments where getContent may not be available
+            Log::error('EnvLogger::debug failed', ['place' => 'prepareForValidation.raw', 'error' => $e->getMessage()]);
         }
 
         $payload = [];
@@ -87,14 +90,22 @@ class StoreDriverRequest extends FormRequest
 
         if (!empty($normalized)) {
             $this->merge($normalized);
-            EnvLogger::debug('Merged normalized input for StoreDriverRequest', $normalized);
+            try {
+                EnvLogger::debug('Merged normalized input for StoreDriverRequest', $normalized);
+            } catch (\Throwable $e) {
+                Log::error('EnvLogger::debug failed', ['place' => 'prepareForValidation.merge', 'error' => $e->getMessage()]);
+            }
         }
     }
 
     public function validated($key = null, $default = null)
     {
         $validated = parent::validated($key, $default);
-        EnvLogger::debug('StoreDriverRequest validated fields', $validated);
+        try {
+            EnvLogger::debug('StoreDriverRequest validated fields', $validated);
+        } catch (\Throwable $e) {
+            Log::error('EnvLogger::debug failed', ['place' => 'validated', 'error' => $e->getMessage()]);
+        }
 
         return $validated;
     }
@@ -103,7 +114,8 @@ class StoreDriverRequest extends FormRequest
     {
         return [
             'licence_number.required' => 'The licence number is required.',
-            'licence_number.unique' => 'The licence number must be unique.',            'address.required' => 'The address is required.',
+            'licence_number.unique' => 'The licence number must be unique.',
+            'address.required' => 'The address is required.',
             'city.required' => 'The city is required.',
             'state.required' => 'The state is required.',
             'vehicle_make.required' => 'The vehicle make is required.',
@@ -123,4 +135,27 @@ class StoreDriverRequest extends FormRequest
      * Optionally customize redirect location on validation failure.
      */
     // protected $redirect = '/drivers/create';
+
+    protected function failedValidation(Validator $validator): void
+    {
+        try {
+            $response = response()->json([
+                'message' => 'The given data was invalid.',
+                'errors' => $validator->errors(),
+            ], 422);
+
+            throw new HttpResponseException($response);
+        } catch (\Throwable $e) {
+            // Log full exception so we can see why a 500 occurred
+            Log::error('failedValidation threw', [
+                'message' => $e->getMessage(),
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+
+            // Re-throw so the serve console shows the stack trace
+            throw $e;
+        }
+    }
 }
