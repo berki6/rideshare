@@ -18,6 +18,11 @@ class TripFactory extends Factory
      */
     public function definition(): array
     {
+        // helper to create a "lat,lng" coordinate string
+        $coord = function () {
+            return fake()->latitude() . ',' . fake()->longitude();
+        };
+
         return [
             'user_id' => User::factory(),
             'driver_id' => Driver::factory(),
