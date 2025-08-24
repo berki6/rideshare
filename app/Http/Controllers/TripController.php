@@ -15,13 +15,13 @@ class TripController extends Controller
         return Trip::all();
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
+    // /**
+    //  * Show the form for creating a new resource.
+    //  */
+    // public function create()
+    // {
+    //     //
+    // }
 
     /**
      * Store a newly created resource in storage.
@@ -39,13 +39,13 @@ class TripController extends Controller
         return $trip;
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Trip $trip)
-    {
-        //
-    }
+    // /**
+    //  * Show the form for editing the specified resource.
+    //  */
+    // public function edit(Trip $trip)
+    // {
+    //     //
+    // }
 
     /**
      * Update the specified resource in storage.
