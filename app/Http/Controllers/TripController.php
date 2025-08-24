@@ -2,10 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreTripRequest;
+use App\Http\Requests\UpdateTripRequest;
 use App\Http\Resources\TripCollection;
 use App\Http\Resources\TripResource;
 use App\Models\Trip;
-use Illuminate\Http\Request;
 
 class TripController extends Controller
 {
@@ -29,9 +30,14 @@ class TripController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreTripRequest $request)
     {
-        //
+        $trip = Trip::create($request->validated());
+
+        // ensure relations are loaded for the returned resource
+        $trip->loadMissing(['driver.user', 'user']);
+
+        return new TripResource($trip);
     }
 
     /**
