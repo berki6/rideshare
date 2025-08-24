@@ -78,6 +78,9 @@ class TripController extends Controller
      */
     public function destroy(Trip $trip)
     {
-        //
+        $trip->delete();
+
+        // 204 No Content is idiomatic for successful deletes
+        return response()->noContent();
     }
 }
